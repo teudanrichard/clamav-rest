@@ -1,7 +1,7 @@
-fastapi==0.143.0
-pydantic-settings==2.15.0
-python-multipart==0.0.32
+fastapi==0.165.0
+pydantic-settings==2.16.3
+python-multipart==0.0.34
 uvicorn[standard]==0.54.0
 prometheus-client==0.26.0
-httpx==0.28.1
+httpx==0.29.0
 pyjwt[crypto]==2.15.1
