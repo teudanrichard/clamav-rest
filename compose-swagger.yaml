@@ -1,0 +1,6 @@
+# Local interactive API docs overlay. Use with compose.yaml.
+services:
+  gateway:
+    environment:
+      CLAMR_DOCS_ENABLED: "true"
+      CLAMR_OIDC_ENABLED: "false"

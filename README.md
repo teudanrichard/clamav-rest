@@ -43,9 +43,14 @@ The published image is [`rtlabsio/clamav-rest`](https://hub.docker.com/r/rtlabsi
 
 ```sh
 cp .env.example .env
-docker compose up --build --wait
+docker compose -f compose.yaml -f compose-swagger.yaml up --build --wait
 curl http://localhost:8000/health
 curl http://localhost:8000/health/clamav
+```
+
+Open `http://localhost:8000/docs` to try the API in Swagger UI, or `http://localhost:8000/openapi.json` to inspect the schema. This local overlay enables docs and disables OIDC for interactive testing. To test a scan:
+
+```sh
 curl -F 'file=@document.pdf' http://localhost:8000/scan/file
 curl --data-binary @document.pdf \
   -H 'Content-Type: application/octet-stream' \
@@ -53,12 +58,12 @@ curl --data-binary @document.pdf \
   http://localhost:8000/scan/stream
 ```
 
-The first ClamAV startup can take several minutes while signatures are downloaded and loaded. Compose waits for the official ClamAV image health check before starting the gateway. API documentation is available at `http://localhost:8000/docs`.
+The first ClamAV startup can take several minutes while signatures are downloaded and loaded. Compose waits for the official ClamAV image health check before starting the gateway.
 
 Stop the stack without deleting signatures:
 
 ```sh
-docker compose down
+docker compose -f compose.yaml -f compose-swagger.yaml down
 ```
 
 Use `docker compose down --volumes` only when you intentionally want to delete the signature database.
@@ -170,7 +175,7 @@ pytest
 pip-audit --requirement requirements.lock
 ```
 
-Run the API locally with `uvicorn app.main:app --reload`. Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Compatibility is tested on Python 3.13, the pinned ClamAV container, and rendered Helm manifests; other Python 3.11+ and supported Kubernetes versions are best-effort until they are added to CI. GitHub Actions runs quality checks, real-ClamAV integration tests, builds and smoke-tests a commit-SHA image, audits dependencies, generates an SBOM, fails on HIGH/CRITICAL image findings, publishes to Docker Hub, and signs tagged releases. See `docs/production.md` for ingress, alerts, identity outages, and measured capacity guidance.
+Run the API locally with `uvicorn app.main:app --reload`. Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Compatibility is tested on Python 3.15, the pinned ClamAV container, and rendered Helm manifests; other Python 3.11+ and supported Kubernetes versions are best-effort until they are added to CI. GitHub Actions runs quality checks, real-ClamAV integration tests, builds and smoke-tests a commit-SHA image, audits dependencies, generates an SBOM, fails on HIGH/CRITICAL image findings, publishes to Docker Hub, and signs tagged releases. See `docs/production.md` for ingress, alerts, identity outages, and measured capacity guidance.
 
 ## Security
 
