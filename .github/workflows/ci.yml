@@ -147,7 +147,8 @@ jobs:
         with:
           name: image-${{ github.sha }}
           path: image.tar.gz
-          retention-days: 1
+          # Keep the image available while image-publish waits for production approval.
+          retention-days: 30
 
   image-publish:
     needs: image-build
