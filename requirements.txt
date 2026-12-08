@@ -1,7 +1,10 @@
-fastapi==0.143.0
-pydantic-settings==2.15.0
-python-multipart==0.0.32
-uvicorn[standard]==0.54.0
+fastapi==0.165.1
+pydantic-settings==2.16.4
+python-multipart==0.0.34
+uvicorn[standard]==0.55.0
 prometheus-client==0.26.0
-httpx==0.28.1
+httpx==0.29.0
 pyjwt[crypto]==2.15.1
+# FastAPI still imports the deprecated opentelemetry._logs module; 1.46 raises
+# a deprecation warning that fails the pipeline's pytest -W error check.
+opentelemetry-api<1.46.0
